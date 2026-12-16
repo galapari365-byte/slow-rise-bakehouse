@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow Rise Bakehouse</title>
+<meta name="claude:search" content="A website draft for a small home bakery selling sourdough loaves, focaccia and soft dinner rolls by weekly pre-order. Visitors browse the menu with photos, add items to a basket, choose pickup or local delivery, and see an order confirmation with e-Transfer payment steps. Warm crust-brown and flour-white bakery look, like a micro-bakery or farmers-market stall site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b120c);--ink:light-dark(#2a1a10,#f6ede4);--soft:light-dark(#6b5546,#c9b6a6);
+--crust:#4a2c1a;--crust2:light-dark(#f4e9de,#2a1c13);--line:light-dark(#e6d8cb,#3d2b1f);
+--acc:#d8452f;--accInk:#fff;--card:light-dark(#fff,#24180f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,46px)}h3{font-size:24px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:var(--accInk);font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:20;background:var(--crust);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.logo{font-family:Gloock,serif;font-size:22px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav.links{display:flex;gap:18px}
+nav.links a{text-decoration:none;opacity:.85}nav.links a:hover{opacity:1}
+@media(max-width:700px){nav.links{display:none}}
+.cartbtn{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--crust);font-weight:700}
+.cartbtn b{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--acc);color:#fff}
+
+/* hero */
+.hero{background:var(--crust);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:28px;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,6.4vw,72px)}
+.hero p.lede{font-size:19px;max-width:34em;color:#f1e4d8;margin:18px 0 26px}
+.hero img{width:100%;aspect-ratio:4/4.3;object-fit:cover;border-radius:24px;display:block}
+.cutoff{display:inline-block;margin-top:22px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);font-size:15px}
+.cutoff strong{color:#ffd6c9}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero img{aspect-ratio:4/3;order:-1}}
+
+/* steps */
+section{padding:64px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;counter-reset:s}
+.step{background:var(--crust2);border-radius:18px;padding:20px}
+.step .day{font-weight:700;color:var(--acc)}
+.step h3{font-size:21px;margin:6px 0 6px}
+.step p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.sub{color:var(--soft);max-width:44em;margin:12px 0 0}
+
+/* menu */
+#menu{background:var(--crust2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:28px}
+.item{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.item img,.item .ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ph{display:grid;place-items:center;background:light-dark(#efe2d4,#33241a);color:var(--soft);font-size:14px}
+.ph svg{width:120px;height:auto}
+.item .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.price{font-weight:700;font-size:19px;white-space:nowrap}
+.item p{margin:0;color:var(--soft);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--crust2);color:var(--ink)}
+.tag.al{background:light-dark(#fde3dc,#4a2219)}
+.size{display:flex;gap:8px;flex-wrap:wrap}
+.size label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;padding:0 8px}
+.size input{accent-color:var(--acc)}
+.size label:has(input:checked){border-color:var(--acc)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:22px;line-height:1}
+.qty output{min-width:24px;text-align:center;font-weight:700;font-size:18px}
+.qty .add{flex:1;width:auto;border-radius:999px;border:0;background:var(--acc);color:#fff;font-size:16px;font-weight:700}
+.left{font-size:13px;color:var(--soft)}
+
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:24px}
+.gal img{flex:none;width:min(300px,72vw);aspect-ratio:3/4;object-fit:cover;border-radius:18px;scroll-snap-align:start}
+.galnav{display:flex;gap:10px;margin-top:10px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-size:18px}
+
+/* order */
+#order{background:var(--crust);color:#fff}
+#order .sub{color:#e6d6c8}
+.ordergrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+@media(max-width:860px){.ordergrid{grid-template-columns:1fr}}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,28px)}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-family:Gloock,serif;font-size:22px;margin-bottom:10px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-weight:600;font-size:15px}
+.f input,.f textarea,.f select{font-size:16px;min-height:46px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.f textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.opt input{margin-top:4px;accent-color:var(--acc);width:20px;height:20px}
+.opt:has(input:checked){border-color:var(--acc)}
+.opt b{display:block}.opt span{color:var(--soft);font-size:15px}
+.err{color:var(--acc);font-size:14px;min-height:0}
+.hint{font-size:14px;color:var(--soft)}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lines .q{display:flex;gap:6px;align-items:center}
+.lines .q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent}
+.tot{display:flex;justify-content:space-between;padding:8px 0;font-size:15.5px}
+.tot.big{font-size:21px;font-weight:700;border-top:2px solid var(--ink);margin-top:6px;padding-top:12px}
+.empty{color:var(--soft);padding:12px 0}
+.sumpanel{position:sticky;top:76px}
+
+/* confirm */
+#confirm{display:none}
+body.done #confirm{display:block}
+body.done main>section:not(#confirm),body.done .hero{display:none}
+.cf{max-width:760px;margin:0 auto}
+.check{width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin-bottom:18px}
+.ordno{display:inline-block;font-weight:700;padding:6px 12px;border-radius:10px;background:var(--crust2);margin:10px 0}
+.paybox{background:var(--crust);color:#fff;border-radius:20px;padding:22px;margin:22px 0}
+.paybox h3{margin-bottom:10px}
+.paybox ol{margin:0;padding-left:20px}
+.paybox code{background:rgba(255,255,255,.14);padding:2px 6px;border-radius:6px}
+.copy{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600;margin-top:12px}
+.draftnote{font-size:14px;color:var(--soft);border-left:3px solid var(--acc);padding:6px 12px;margin-top:22px}
+
+/* faq + footer */
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;min-height:32px}
+details p{margin:8px 0 0;color:var(--soft)}
+footer{background:var(--crust);color:#e9dccf;padding:40px 0}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}
+footer p{margin:0 0 6px;font-size:15px}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+.mini{font-size:13px;opacity:.75;margin-top:18px}
+
+/* floating basket bar (mobile) */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.bar.on{display:flex}
+body.done .bar{display:none}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">Slow Rise Bakehouse</a>
+  <nav class="links"><a href="#how">How it works</a><a href="#menu">Menu</a><a href="#order">Order</a><a href="#faq">FAQ</a></nav>
+  <button class="cartbtn" id="cartTop" type="button">Basket <b id="cartCount">0</b></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Sourdough, baked on Saturdays in downtown Toronto</h1>
+    <p class="lede">Small-batch sourdough loaves, focaccia and soft dinner rolls, made slowly with a home-grown starter. Pre-order during the week, then pick up at our door or get it delivered nearby.</p>
+    <div class="ctas"><a class="btn" href="#menu">See this week's menu</a><a class="btn ghost" href="#how">How ordering works</a></div>
+    <div class="cutoff" id="cutoff"></div>
+  </div>
+  <img src="img/hero.jpg" alt="A round sourdough loaf with a leaf pattern scored into its crust, cooling on a wire rack">
+</div></div>
+
+<section id="how"><div class="wrap">
+  <h2>Order by Wednesday, eat on Saturday</h2>
+  <p class="sub">Sourdough takes two days from starter to oven, so we bake only what's been ordered. Spots are limited each week.</p>
+  <div class="steps">
+    <div class="step"><div class="day">Sunday</div><h3>Menu goes up</h3><p>This week's bakes and the flavour of the week are posted here.</p></div>
+    <div class="step"><div class="day">By Wednesday, 8 PM</div><h3>Place your order</h3><p>Pick your bread and choose pickup or delivery. Orders close early if we sell out.</p></div>
+    <div class="step"><div class="day">By Thursday, 8 PM</div><h3>Pay by e-Transfer</h3><p>Send an Interac e-Transfer with your order number. Cash at handover works too.</p></div>
+    <div class="step"><div class="day">Saturday</div><h3>Fresh bread</h3><p>Baked that morning. Pick up 2 to 4 PM, or delivery across the GTA between 12 and 6 PM.</p></div>
+  </div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <h2>This week's menu</h2>
+  <p class="sub" id="menuSub"></p>
+  <div class="grid" id="grid"></div>
+  <p class="hint" style="margin-top:18px">Every bake contains wheat. Made in a home kitchen, so tell us about any allergy when you order.</p>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2>Fresh from our oven</h2>
+  <p class="sub">Real bakes from recent Saturdays.</p>
+  <div class="gal" id="gal">
+    <img src="img/g1.jpg" alt="Sourdough loaf with wheat-ear scoring on a cooling rack">
+    <img src="img/g3.jpg" alt="Focaccia topped with cherry tomatoes and herbs in a baking pan">
+    <img src="img/g4.jpg" alt="Golden pan of pull-apart dinner rolls">
+    <img src="img/g2.jpg" alt="Sourdough boule on parchment paper">
+    <img src="img/g5.jpg" alt="Oval sourdough loaf dusted with flour">
+  </div>
+  <div class="galnav"><button type="button" id="gPrev" aria-label="Previous photo">&larr;</button><button type="button" id="gNext" aria-label="Next photo">&rarr;</button></div>
+</div></section>
+
+<section id="order"><div class="wrap">
+  <h2>Place your pre-order</h2>
+  <p class="sub" id="orderSub"></p>
+  <div class="ordergrid">
+    <form class="panel" id="form" novalidate>
+      <fieldset>
+        <legend>1. Pickup or delivery</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="hand" value="pickup" checked><div><b>Pickup, free</b><span id="pickTxt"></span></div></label>
+          <label class="opt"><input type="radio" name="hand" value="delivery"><div><b>Delivery across the GTA, from $4</b><span>Downtown Toronto (M5 postal codes) $4, rest of Toronto $8, rest of the GTA $12. Saturday between 12 and 6 PM.</span></div></label>
+        </div>
+      </fieldset>
+      <fieldset id="addrBox" hidden>
+        <legend>Delivery address</legend>
+        <div class="f"><label for="addr">Street address and unit</label><input id="addr" autocomplete="street-address"><div class="err" id="eAddr"></div></div>
+        <div class="f"><label for="pc">Postal code</label><input id="pc" autocomplete="postal-code" placeholder="M5V 1A1"><div class="err" id="ePc"></div><div class="hint" id="zoneTxt"></div></div>
+      </fieldset>
+      <fieldset>
+        <legend>2. Your details</legend>
+        <div class="f"><label for="nm">Name</label><input id="nm" autocomplete="name"><div class="err" id="eNm"></div></div>
+        <div class="two">
+          <div class="f"><label for="ph">Phone (for pickup texts)</label><input id="ph" type="tel" autocomplete="tel"><div class="err" id="ePh"></div></div>
+          <div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email"><div class="err" id="eEm"></div></div>
+        </div>
+        <div class="f"><label for="al">Allergies or notes (optional)</label><textarea id="al" placeholder="For example: slice the loaf, or a nut allergy in the house"></textarea></div>
+      </fieldset>
+      <fieldset>
+        <legend>3. How you'll pay</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="pay" value="etransfer" checked><div><b>Interac e-Transfer</b><span>Due by Thursday, 8 PM. We'll show you where to send it after you order.</span></div></label>
+          <label class="opt"><input type="radio" name="pay" value="cash"><div><b>Cash at handover</b><span>Exact change appreciated.</span></div></label>
+        </div>
+      </fieldset>
+      <div class="err" id="eCart" style="margin-bottom:10px"></div>
+      <button class="btn" type="submit" id="place" style="width:100%">Place pre-order</button>
+      <p class="hint" style="margin-top:10px">No payment is taken on this page.</p>
+    </form>
+    <aside class="panel sumpanel" aria-label="Your basket">
+      <h3 style="margin-bottom:10px">Your basket</h3>
+      <ul class="lines" id="lines"></ul>
+      <div id="totals"></div>
+      <a href="#menu" class="hint" style="display:inline-block;margin-top:10px">Add more from the menu</a>
+    </aside>
+  </div>
+</div></section>
+
+<section id="confirm"><div class="wrap cf">
+  <div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+  <h2 id="cfTitle">Thanks, your order is in</h2>
+  <div class="ordno" id="cfNo"></div>
+  <p class="sub" id="cfWhen"></p>
+  <div class="paybox" id="cfPay"></div>
+  <h3 style="margin-bottom:6px">Your order</h3>
+  <ul class="lines" id="cfLines"></ul>
+  <div id="cfTotals"></div>
+  <h3 style="margin:24px 0 6px" id="cfHandTitle"></h3>
+  <p id="cfHand" style="margin:0"></p>
+  <p class="draftnote" id="draftNote">Preview mode: this order stays on this screen and isn't sent to the bakery.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn" type="button" id="again">Start a new order</button></div>
+</div></section>
+
+<section id="faq"><div class="wrap" style="max-width:860px">
+  <h2>Good to know</h2>
+  <div style="margin-top:20px">
+    <details><summary>How long does the bread keep?</summary><p>Sourdough keeps 3 to 4 days in a paper or cloth bag on the counter, cut side down. Slice and freeze anything you won't eat by then. Focaccia and rolls are best within 2 days; warm them in the oven for a few minutes.</p></details>
+    <details><summary>What's in it?</summary><p>Sourdough: flour, water, salt and our starter. Focaccia: flour, water, olive oil, salt, cherry tomatoes, garlic and herbs. Dinner rolls: flour, milk, butter, a little sugar, yeast and salt. No eggs in any of them.</p></details>
+    <details><summary>Can I change or cancel my order?</summary><p>Yes, until orders close on Wednesday at 8 PM. Reply to your confirmation or send us a message.</p></details>
+    <details><summary>What if I miss the pickup window?</summary><p>Message us and we'll hold your order until the evening. Bread not collected by Sunday can't be refunded, since it was baked for you.</p></details>
+    <details><summary>Do you do larger orders?</summary><p>For parties or events, ask at least a week ahead and we'll see what fits in the oven.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><h3>Slow Rise Bakehouse</h3><p>A small home bakery in downtown Toronto.</p><p>Bakes Saturdays only, by pre-order.</p></div>
+  <div><h3>Find us</h3><p>Facebook Marketplace: search "Slow Rise Bakehouse"</p><p>Google Maps: Slow Rise Bakehouse, downtown Toronto</p></div>
+  <div><h3>Contact</h3><p>Email: galapari365@gmail.com</p><p>Text: 672-999-6724</p></div>
+</div></footer>
+
+<div class="bar" id="bar"><span id="barTxt"></span><a class="btn" href="#order" style="min-height:44px">Checkout</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+// ---- Settings to fill in before launch ----
+const ORDER_URL = ''; // optional: Google Sheet (Apps Script) web app URL
+const ORDER_EMAIL = 'galapari365@gmail.com'; // every order is emailed here via FormSubmit
+const LIVE = !/claude|anthropic|localhost|^$/.test(location.hostname); // preview pages never send
+const ETRANSFER = 'galapari365@gmail.com';
+const PHONE = '672-999-6724';
+// Delivery zones by postal code. GTA codes outside Toronto start with these.
+const GTA = /^(L1[A-Z]|L3[P-Y]|L4[A-LS]|L5|L6|L7[A-CEGK]|L9[NPT]|L0[B-HJ-NPR])/;
+function zone(pc){
+  pc = pc.toUpperCase().replace(/\s/g,'');
+  if(!/^[A-Z]\d[A-Z]\d[A-Z]\d$/.test(pc)) return null;
+  if(/^M5/.test(pc)) return {name:'Downtown Toronto',fee:4};
+  if(/^M/.test(pc)) return {name:'Toronto',fee:8};
+  if(GTA.test(pc)) return {name:'GTA',fee:12};
+  return {name:'outside',fee:null};
+}
+const FLAVOUR = 'Rosemary and sea salt';
+const items = [
+  {id:'boule',name:'Classic sourdough boule',img:'img/boule.jpg',alt:'Scored sourdough boule on a cooling rack',desc:'Our everyday country loaf with a crackly crust and open, chewy crumb. About 800 g.',price:12,tags:['Vegan'],al:['Wheat'],left:8},
+  {id:'flav',name:'Flavour of the week',img:'img/flavour.jpg',alt:'Oval sourdough loaf with a wheat-leaf score',desc:'This week: '+FLAVOUR+'. A new flavour most weeks, such as olive or cheddar jalapeño.',price:13,tags:['Vegan'],al:['Wheat'],left:5},
+  {id:'foc',name:'Sourdough focaccia',img:'img/foc.jpg',alt:'Focaccia with cherry tomatoes and herbs in a pan',desc:'Airy, olive-oil rich and dimpled, topped with cherry tomatoes, garlic and herbs.',sizes:[{k:'8x8',label:'8×8 pan',price:12},{k:'9x13',label:'9×13 pan',price:18}],tags:['Vegan'],al:['Wheat'],left:4},
+  {id:'pav',name:'Soft pull-apart dinner rolls',img:'img/rolls.jpg',alt:'Pan of nine golden pull-apart dinner rolls',desc:'Pillowy milk rolls, also known as ladi pav. Great with curry, soup or butter. Pan of 9.',price:10,tags:['Egg-free'],al:['Wheat','Milk'],left:6}
+];
+const $ = s => document.querySelector(s);
+const money = n => '$'+n.toFixed(2).replace(/\.00$/,'');
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cart = {}; // key -> qty ; key = id or id|size
+const sel = {foc:'8x8'};
+
+// dates: next bake Saturday, given Wed 8 PM cutoff
+function bakeInfo(){
+  const now = new Date();
+  const d = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let sat = new Date(d); sat.setDate(d.getDate()+((6-d.getDay()+7)%7));
+  let cut = new Date(sat); cut.setDate(sat.getDate()-3); cut.setHours(20,0,0,0);
+  if(now>cut){sat.setDate(sat.getDate()+7);cut.setDate(cut.getDate()+7)}
+  const thu = new Date(cut); thu.setDate(cut.getDate()+1);
+  const f = (x,o) => x.toLocaleDateString('en-CA',o);
+  return {sat:f(sat,{weekday:'long',month:'long',day:'numeric'}),satShort:f(sat,{weekday:'short',month:'short',day:'numeric'}),cut:f(cut,{weekday:'long',month:'long',day:'numeric'}),thu:f(thu,{weekday:'long',month:'long',day:'numeric'})};
+}
+const B = bakeInfo();
+$('#cutoff').innerHTML = 'Next bake: <strong>'+B.sat+'</strong><br>Orders close '+B.cut+' at 8 PM';
+$('#menuSub').textContent = 'For '+B.sat+'. Limited spots, so order early. Flavour of the week: '+FLAVOUR+'.';
+$('#orderSub').textContent = 'For '+B.sat+'. Orders close '+B.cut+' at 8 PM.';
+$('#pickTxt').textContent = 'Saturday 2 to 4 PM at our door in downtown Toronto. We text you the address after you order.';
+
+const bunSvg = '<svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="40" rx="52" ry="26" fill="#d9a066"/><ellipse cx="60" cy="34" rx="44" ry="20" fill="#e8b67c"/><g fill="#fff8e8"><ellipse cx="45" cy="28" rx="2.5" ry="1.3"/><ellipse cx="62" cy="24" rx="2.5" ry="1.3"/><ellipse cx="76" cy="31" rx="2.5" ry="1.3"/><ellipse cx="55" cy="36" rx="2.5" ry="1.3"/></g></svg>';
+
+function keyOf(it){return it.sizes? it.id+'|'+sel[it.id] : it.id}
+function priceOf(key){const [id,s]=key.split('|');const it=items.find(i=>i.id===id);return it.sizes? it.sizes.find(z=>z.k===s).price : it.price}
+function nameOf(key){const [id,s]=key.split('|');const it=items.find(i=>i.id===id);return it.name+(s?' ('+it.sizes.find(z=>z.k===s).label+')':'')}
+function inCart(id){return Object.entries(cart).filter(([k])=>k.split('|')[0]===id).reduce((a,[,q])=>a+q,0)}
+
+function renderMenu(){
+  $('#grid').innerHTML = items.map(it=>{
+    const pr = it.sizes? money(it.sizes[0].price)+' to '+money(it.sizes[1].price) : money(it.price);
+    const left = it.left - inCart(it.id);
+    return `<article class="item">
+      ${it.img?`<img src="${it.img}" alt="${it.alt}" loading="lazy">`:`<div class="ph">${bunSvg}<span>Photo coming soon</span></div>`}
+      <div class="body">
+        <div class="row"><h3>${it.name}</h3><span class="price">${pr}</span></div>
+        <p>${it.desc}</p>
+        <div class="tags">${it.al.map(a=>`<span class="tag al">Contains ${a.toLowerCase()}</span>`).join('')}${it.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        ${it.sizes?`<div class="size">${it.sizes.map(z=>`<label><input type="radio" name="sz-${it.id}" value="${z.k}" ${sel[it.id]===z.k?'checked':''} data-size="${it.id}">${z.label}, ${money(z.price)}</label>`).join('')}</div>`:''}
+        <div class="left">${left>0? left+' left this week' : 'Sold out this week'}</div>
+        <div class="qty"><button type="button" data-dec="${it.id}" aria-label="Remove one ${it.name}">&minus;</button><output>${inCart(it.id)}</output><button type="button" class="add" data-add="${it.id}" ${left>0?'':'disabled'}>Add to basket</button></div>
+      </div></article>`;
+  }).join('');
+}
+
+function totals(){
+  const sub = Object.entries(cart).reduce((a,[k,q])=>a+priceOf(k)*q,0);
+  const z = zone($('#pc').value);
+  const del = document.querySelector('input[name=hand]:checked').value==='delivery' && sub>0 ? ((z&&z.fee)||4) : 0;
+  return {sub,del,total:sub+del,count:Object.values(cart).reduce((a,b)=>a+b,0)};
+}
+function totalsHtml(t){
+  return `<div class="tot"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+  <div class="tot"><span>${t.del?'Delivery':'Pickup'}</span><span>${t.del?money(t.del):'Free'}</span></div>
+  <div class="tot big"><span>Total</span><span>${money(t.total)}</span></div>`;
+}
+function renderCart(){
+  const keys = Object.keys(cart);
+  $('#lines').innerHTML = keys.length? keys.map(k=>`<li><div><div>${nameOf(k)}</div><div class="q"><button type="button" data-m="${k}" aria-label="One fewer">&minus;</button><span>${cart[k]}</span><button type="button" data-p="${k}" aria-label="One more">+</button></div></div><b>${money(priceOf(k)*cart[k])}</b></li>`).join('') : '<li class="empty">Your basket is empty. Add something from the menu.</li>';
+  const t = totals();
+  $('#totals').innerHTML = keys.length? totalsHtml(t) : '';
+  $('#cartCount').textContent = t.count;
+  $('#barTxt').textContent = t.count+' item'+(t.count===1?'':'s')+' · '+money(t.total);
+  $('#bar').classList.toggle('on', t.count>0 && !nearOrder);
+  $('#place').textContent = t.count? 'Place pre-order · '+money(t.total) : 'Place pre-order';
+}
+function refresh(){renderMenu();renderCart()}
+
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
+
+function add(id){
+  const it = items.find(i=>i.id===id);
+  if(it.left-inCart(id)<=0) return;
+  const k = keyOf(it); cart[k]=(cart[k]||0)+1; $('#eCart').textContent='';
+  refresh(); toast('Added '+nameOf(k));
+}
+function dec(key){ if(!cart[key]) return; cart[key]--; if(!cart[key]) delete cart[key]; refresh() }
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'); if(a) return add(a.dataset.add);
+  const d=e.target.closest('[data-dec]'); if(d){const id=d.dataset.dec;const ks=Object.keys(cart).filter(k=>k.split('|')[0]===id);if(ks.length) dec(ks[ks.length-1]);return}
+  const m=e.target.closest('[data-m]'); if(m) return dec(m.dataset.m);
+  const p=e.target.closest('[data-p]'); if(p){const id=p.dataset.p.split('|')[0];const it=items.find(i=>i.id===id);if(it.left-inCart(id)>0){cart[p.dataset.p]++;refresh()}return}
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset.size){sel[e.target.dataset.size]=e.target.value}
+  if(e.target.name==='hand'){$('#addrBox').hidden=e.target.value!=='delivery';renderCart()}
+});
+$('#pc').addEventListener('input',()=>{const z=zone($('#pc').value);$('#zoneTxt').textContent=!z?'':z.fee===null?'Outside our delivery area':z.name+' delivery: '+money(z.fee);renderCart()});
+$('#cartTop').addEventListener('click',()=>$('#order').scrollIntoView());
+
+let nearOrder=false;
+const io = new IntersectionObserver(es=>{nearOrder=es[0].isIntersecting;renderCart()},{threshold:0.05});
+io.observe($('#order'));
+
+const gal=$('#gal');
+const step=()=>gal.querySelector('img').clientWidth+14;
+$('#gPrev').addEventListener('click',()=>gal.scrollBy({left:-step(),behavior:'smooth'}));
+$('#gNext').addEventListener('click',()=>gal.scrollBy({left:step(),behavior:'smooth'}));
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gal.scrollBy({left:step()});if(e.key==='ArrowLeft')gal.scrollBy({left:-step()})});
+
+function setErr(id,msg){$('#'+id).textContent=msg||'';return !msg}
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v = id => $('#'+id).value.trim();
+  const del = document.querySelector('input[name=hand]:checked').value==='delivery';
+  let ok = true;
+  ok = setErr('eCart', Object.keys(cart).length? '' : 'Add at least one item from the menu first.') && ok;
+  ok = setErr('eNm', v('nm')? '' : 'Please add your name.') && ok;
+  ok = setErr('ePh', /\d{3}.*\d{3}.*\d{4}/.test(v('ph'))? '' : 'Please add a phone number we can text.') && ok;
+  ok = setErr('eEm', /^\S+@\S+\.\S+$/.test(v('em'))? '' : 'Please add a valid email.') && ok;
+  if(del){
+    ok = setErr('eAddr', v('addr')? '' : 'Please add your street address.') && ok;
+    const pc = v('pc').toUpperCase().replace(/\s/g,'');
+    const z = zone(pc);
+    ok = setErr('ePc', !z? 'Please add a valid postal code, like M5V 1A1.' : z.fee===null? 'Sorry, that postal code is outside our GTA delivery area. Pickup is open to everyone.' : '') && ok;
+  } else { setErr('eAddr');setErr('ePc') }
+  if(!ok){ const first=[...document.querySelectorAll('#order .err')].find(x=>x.textContent); first&&first.scrollIntoView({block:'center'}); return }
+  sendOrder({name:v('nm'),phone:v('ph'),email:v('em'),addr:v('addr'),pc:v('pc').toUpperCase(),notes:v('al'),del,pay:document.querySelector('input[name=pay]:checked').value});
+});
+
+async function sendOrder(o){
+  o.no = 'SR-'+Date.now().toString(36).slice(-5).toUpperCase();
+  if(!LIVE) return confirmOrder(o,false);
+  const t = totals(), btn = $('#place');
+  btn.disabled = true; btn.textContent = 'Sending your order…';
+  const payload = {orderNo:o.no,bakeDay:B.sat,name:o.name,phone:o.phone,email:o.email,delivery:o.del,address:o.addr,postalCode:o.pc,notes:o.notes,pay:o.pay,
+    items:Object.keys(cart).map(k=>({name:nameOf(k),qty:cart[k]})),subtotal:t.sub,deliveryFee:t.del,total:t.total,etransferTo:ETRANSFER,payBy:B.thu};
+  const itemsTxt = payload.items.map(i=>i.qty+' x '+i.name).join(', ');
+  const hand = o.del? 'Delivery to '+o.addr+', '+o.pc+' ('+money(t.del)+'), '+B.sat+' 12 to 6 PM' : 'Pickup '+B.sat+' 2 to 4 PM';
+  const payTxt = o.pay==='cash'? 'Cash at handover' : 'e-Transfer to '+ETRANSFER+' by '+B.thu+' 8 PM, message: '+o.no;
+  try{
+    const r = await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'New order '+o.no+' from '+o.name+' ('+money(t.total)+')',_template:'table',_captcha:'false',
+        _autoresponse:'Thanks for your pre-order '+o.no+' from Slow Rise Bakehouse! '+itemsTxt+'. Total '+money(t.total)+'. '+hand+'. Payment: '+payTxt+'. Reply to this email to change anything before orders close.',
+        'Order no.':o.no,'Bake day':B.sat,Name:o.name,Phone:o.phone,email:o.email,Items:itemsTxt,'Pickup or delivery':hand,Total:money(t.total),Payment:payTxt,'Allergies or notes':o.notes||'none'})});
+    const j = await r.json();
+    if(String(j.success)!=='true') throw new Error(j.message||'failed');
+    if(ORDER_URL) fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(()=>{});
+    confirmOrder(o,true);
+  }catch(err){
+    setErr('eCart','Sorry, your order didn\'t go through. Please try again, or text us at '+PHONE+'.');
+  }finally{ btn.disabled=false; renderCart() }
+}
+
+function confirmOrder(o,sent){
+  const t = totals();
+  const no = o.no;
+  $('#draftNote').hidden = sent;
+  $('#cfTitle').textContent = 'Thanks '+o.name.split(' ')[0]+', your pre-order is in';
+  $('#cfNo').textContent = 'Order '+no;
+  $('#cfWhen').textContent = 'Baked fresh for '+B.sat+'.'+(sent?' A copy of this summary is on its way to '+o.email+'.':'');
+  $('#cfPay').innerHTML = o.pay==='etransfer'
+    ? `<h3>Pay ${money(t.total)} by e-Transfer</h3><ol><li>Send <b>${money(t.total)}</b> by Interac e-Transfer to <code>${ETRANSFER}</code></li><li>Put <code>${no}</code> in the message so we can match it</li><li>Send it by <b>${B.thu}, 8 PM</b> to hold your spot</li></ol><button type="button" class="copy" id="copyEt">Copy e-Transfer email</button>`
+    : `<h3>Pay ${money(t.total)} in cash at handover</h3><p style="margin:0">Exact change is appreciated. We'll text you a reminder on Friday.</p>`;
+  $('#cfLines').innerHTML = Object.keys(cart).map(k=>`<li><span>${cart[k]} × ${nameOf(k)}</span><b>${money(priceOf(k)*cart[k])}</b></li>`).join('');
+  $('#cfTotals').innerHTML = totalsHtml(t);
+  $('#cfHandTitle').textContent = o.del? 'Delivery' : 'Pickup';
+  $('#cfHand').innerHTML = o.del
+    ? `We'll bring it to <b>${esc(o.addr)}, ${esc(o.pc)}</b> on ${B.sat} between 12 and 6 PM, and text <b>${esc(o.phone)}</b> when we're on the way.`
+    : `Saturday ${B.sat.split(', ')[1]||''}, 2 to 4 PM, at our door in downtown Toronto. We'll text the exact address to <b>${esc(o.phone)}</b> once payment comes in.`;
+  document.body.classList.add('done');
+  window.scrollTo(0,0);
+  const c=$('#copyEt'); if(c) c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ETRANSFER);c.textContent='Copied'}catch(_){c.textContent=ETRANSFER}});
+}
+$('#again').addEventListener('click',()=>{cart={};$('#form').reset();$('#addrBox').hidden=true;document.body.classList.remove('done');refresh();$('#menu').scrollIntoView()});
+
+refresh();
+}
+</script>
+</body>
+</html>
