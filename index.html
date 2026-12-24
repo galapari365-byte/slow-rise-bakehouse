@@ -151,9 +151,27 @@ footer p{margin:0 0 6px;font-size:15px}
 body.done .bar{display:none}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+.ribbon{background:var(--acc);color:#fff;text-align:center;font-weight:600;font-size:15px;padding:8px 16px}
+.ribbon a{color:#fff}
+.drop{margin-top:22px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.1);max-width:30em}
+.drop .state{font-weight:700;color:#ffd6c9}
+.drop .when{font-size:15px;color:#f1e4d8;margin-top:2px}
+.clock{display:flex;gap:10px;margin-top:12px}
+.clock div{min-width:62px;text-align:center;padding:8px 6px;border-radius:12px;background:rgba(0,0,0,.25)}
+.clock b{display:block;font-family:Gloock,serif;font-size:28px;line-height:1}
+.clock span{font-size:13px;color:#e6d6c8}
+.remind{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.remind input{flex:1 1 180px;min-height:44px;font-size:16px;padding:8px 12px;border-radius:999px;border:0;color:#2a1a10;background:#fff}
+.remind .btn{min-height:44px}
+.remind-msg{font-size:14px;margin-top:6px;color:#ffd6c9}
+.sold{position:relative}
+.sold img{filter:grayscale(.6) brightness(.85)}
+.badge{position:absolute;top:12px;left:12px;background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:4px 10px;border-radius:99px}
+.left.low{color:var(--acc);font-weight:700}
 </style>
 </head>
 <body>
+<div class="ribbon" id="ribbon"></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top">Slow Rise Bakehouse</a>
   <nav class="links"><a href="#how">How it works</a><a href="#menu">Menu</a><a href="#order">Order</a><a href="#faq">FAQ</a></nav>
@@ -164,19 +182,25 @@ body.done .bar{display:none}
 <div class="hero"><div class="wrap">
   <div>
     <h1>Sourdough, baked on Saturdays in downtown Toronto</h1>
-    <p class="lede">Small-batch sourdough loaves, focaccia and soft dinner rolls, made slowly with a home-grown starter. Pre-order during the week, then pick up at our door or get it delivered nearby.</p>
+    <p class="lede">Small-batch sourdough loaves, focaccia, soft dinner rolls and burger buns, made slowly with a home-grown starter. Pre-order during the week, then pick up at our door or get it delivered nearby.</p>
     <div class="ctas"><a class="btn" href="#menu">See this week's menu</a><a class="btn ghost" href="#how">How ordering works</a></div>
-    <div class="cutoff" id="cutoff"></div>
+    <div class="drop" id="drop" aria-live="polite">
+      <div class="state" id="dropState"></div>
+      <div class="when" id="dropWhen"></div>
+      <div class="clock" id="clock" hidden><div><b id="cD">0</b><span>days</span></div><div><b id="cH">0</b><span>hours</span></div><div><b id="cM">0</b><span>min</span></div><div><b id="cS">0</b><span>sec</span></div></div>
+      <form class="remind" id="remind" hidden novalidate><input id="rEm" type="email" placeholder="Your email" autocomplete="email" aria-label="Email for a reminder"><button class="btn" type="submit">Remind me</button></form>
+      <div class="remind-msg" id="rMsg"></div>
+    </div>
   </div>
   <img src="img/hero.jpg" alt="A round sourdough loaf with a leaf pattern scored into its crust, cooling on a wire rack">
 </div></div>
 
 <section id="how"><div class="wrap">
-  <h2>Order by Wednesday, eat on Saturday</h2>
-  <p class="sub">Sourdough takes two days from starter to oven, so we bake only what's been ordered. Spots are limited each week.</p>
+  <h2>One bake a week, and it sells out</h2>
+  <p class="sub">Sourdough takes two days from starter to oven, and one home oven only holds so much. So orders open once a week, there's a set number of each bake, and when they're gone, they're gone.</p>
   <div class="steps">
-    <div class="step"><div class="day">Sunday</div><h3>Menu goes up</h3><p>This week's bakes and the flavour of the week are posted here.</p></div>
-    <div class="step"><div class="day">By Wednesday, 8 PM</div><h3>Place your order</h3><p>Pick your bread and choose pickup or delivery. Orders close early if we sell out.</p></div>
+    <div class="step"><div class="day">Sunday, 7 PM</div><h3>Orders open</h3><p>The week's menu and stock go live here. Tap Remind me and we'll email you before it opens.</p></div>
+    <div class="step"><div class="day">Until Wednesday, 8 PM</div><h3>Grab your spot</h3><p>Order until we sell out or orders close, whichever comes first. Up to 2 of each item per order.</p></div>
     <div class="step"><div class="day">By Thursday, 8 PM</div><h3>Pay by e-Transfer</h3><p>Send an Interac e-Transfer with your order number. Cash at handover works too.</p></div>
     <div class="step"><div class="day">Saturday</div><h3>Fresh bread</h3><p>Baked that morning. Pick up 2 to 4 PM, or delivery across the GTA between 12 and 6 PM.</p></div>
   </div>
@@ -198,6 +222,7 @@ body.done .bar{display:none}
     <img src="img/g4.jpg" alt="Golden pan of pull-apart dinner rolls">
     <img src="img/g2.jpg" alt="Sourdough boule on parchment paper">
     <img src="img/g5.jpg" alt="Oval sourdough loaf dusted with flour">
+    <img src="img/g6.jpg" alt="Sesame-topped burger buns, two sliced open to show the soft crumb">
   </div>
   <div class="galnav"><button type="button" id="gPrev" aria-label="Previous photo">&larr;</button><button type="button" id="gNext" aria-label="Next photo">&rarr;</button></div>
 </div></section>
@@ -267,7 +292,8 @@ body.done .bar{display:none}
   <h2>Good to know</h2>
   <div style="margin-top:20px">
     <details><summary>How long does the bread keep?</summary><p>Sourdough keeps 3 to 4 days in a paper or cloth bag on the counter, cut side down. Slice and freeze anything you won't eat by then. Focaccia and rolls are best within 2 days; warm them in the oven for a few minutes.</p></details>
-    <details><summary>What's in it?</summary><p>Sourdough: flour, water, salt and our starter. Focaccia: flour, water, olive oil, salt, cherry tomatoes, garlic and herbs. Dinner rolls: flour, milk, butter, a little sugar, yeast and salt. No eggs in any of them.</p></details>
+    <details><summary>What's in it?</summary><p>Sourdough: flour, water, salt and our starter. Focaccia: flour, water, olive oil, salt, cherry tomatoes, garlic and herbs. Dinner rolls and burger buns: flour, milk, butter, a little sugar, yeast and salt, and the buns are topped with sesame seeds. No eggs in any of them.</p></details>
+    <details><summary>What happens when you sell out?</summary><p>Items show as sold out the moment the last one is ordered, and the order form stops taking them. Tap Remind me to get an email before next Sunday's orders open. If someone cancels, the spot goes back on the site.</p></details>
     <details><summary>Can I change or cancel my order?</summary><p>Yes, until orders close on Wednesday at 8 PM. Reply to your confirmation or send us a message.</p></details>
     <details><summary>What if I miss the pickup window?</summary><p>Message us and we'll hold your order until the evening. Bread not collected by Sunday can't be refunded, since it was baked for you.</p></details>
     <details><summary>Do you do larger orders?</summary><p>For parties or events, ask at least a week ahead and we'll see what fits in the oven.</p></details>
@@ -287,7 +313,12 @@ body.done .bar{display:none}
 <script>
 {
 // ---- Settings to fill in before launch ----
-const ORDER_URL = ''; // optional: Google Sheet (Apps Script) web app URL
+const ORDER_URL = ''; // Google Sheet web app URL. Turns on live stock counts and sell-outs.
+// Weekly drop, in Toronto time. Days: 0 Sunday ... 6 Saturday.
+const DROP = {openDay:0, openHour:19, closeDay:3, closeHour:20};
+const PAUSED = false;     // true = no bake this week (shows "back next week")
+const SOLD_OUT = [];      // without the Sheet: list ids to mark sold out by hand, e.g. ['boule','foc']
+const MAX_EACH = 2;       // most of one item per order
 const ORDER_EMAIL = 'galapari365@gmail.com'; // every order is emailed here via FormSubmit
 const LIVE = !/claude|anthropic|localhost|^$/.test(location.hostname); // preview pages never send
 const ETRANSFER = 'galapari365@gmail.com';
@@ -304,10 +335,11 @@ function zone(pc){
 }
 const FLAVOUR = 'Rosemary and sea salt';
 const items = [
-  {id:'boule',name:'Classic sourdough boule',img:'img/boule.jpg',alt:'Scored sourdough boule on a cooling rack',desc:'Our everyday country loaf with a crackly crust and open, chewy crumb. About 800 g.',price:12,tags:['Vegan'],al:['Wheat'],left:8},
-  {id:'flav',name:'Flavour of the week',img:'img/flavour.jpg',alt:'Oval sourdough loaf with a wheat-leaf score',desc:'This week: '+FLAVOUR+'. A new flavour most weeks, such as olive or cheddar jalapeño.',price:13,tags:['Vegan'],al:['Wheat'],left:5},
-  {id:'foc',name:'Sourdough focaccia',img:'img/foc.jpg',alt:'Focaccia with cherry tomatoes and herbs in a pan',desc:'Airy, olive-oil rich and dimpled, topped with cherry tomatoes, garlic and herbs.',sizes:[{k:'8x8',label:'8×8 pan',price:12},{k:'9x13',label:'9×13 pan',price:18}],tags:['Vegan'],al:['Wheat'],left:4},
-  {id:'pav',name:'Soft pull-apart dinner rolls',img:'img/rolls.jpg',alt:'Pan of nine golden pull-apart dinner rolls',desc:'Pillowy milk rolls, also known as ladi pav. Great with curry, soup or butter. Pan of 9.',price:10,tags:['Egg-free'],al:['Wheat','Milk'],left:6}
+  {id:'boule',name:'Classic sourdough boule',img:'img/boule.jpg',alt:'Scored sourdough boule on a cooling rack',desc:'Our everyday country loaf with a crackly crust and open, chewy crumb. About 800 g.',price:12,tags:['Vegan'],al:['Wheat'],limit:12},
+  {id:'flav',name:'Flavour of the week',img:'img/flavour.jpg',alt:'Oval sourdough loaf with a wheat-leaf score',desc:'This week: '+FLAVOUR+'. A new flavour most weeks, such as olive or cheddar jalapeño.',price:13,tags:['Vegan'],al:['Wheat'],limit:6},
+  {id:'foc',name:'Sourdough focaccia',img:'img/foc.jpg',alt:'Focaccia with cherry tomatoes and herbs in a pan',desc:'Airy, olive-oil rich and dimpled, topped with cherry tomatoes, garlic and herbs.',sizes:[{k:'8x8',label:'8×8 pan',price:12},{k:'9x13',label:'9×13 pan',price:18}],tags:['Vegan'],al:['Wheat'],limit:4},
+  {id:'pav',name:'Soft pull-apart dinner rolls',img:'img/rolls.jpg',alt:'Pan of nine golden pull-apart dinner rolls',desc:'Pillowy milk rolls, also known as ladi pav. Great with curry, soup or butter. Pan of 9.',price:10,tags:['Egg-free'],al:['Wheat','Milk'],limit:6},
+  {id:'bun',name:'Sourdough burger buns',img:'img/bun.jpg',alt:'Six golden sesame-topped burger buns, two cut open',desc:'Soft, golden buns with a sesame top, sturdy enough for a juicy burger. Pack of 6.',price:12,tags:['Egg-free'],al:['Wheat','Milk','Sesame'],limit:6}
 ];
 const $ = s => document.querySelector(s);
 const money = n => '$'+n.toFixed(2).replace(/\.00$/,'');
@@ -315,21 +347,67 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let cart = {}; // key -> qty ; key = id or id|size
 const sel = {foc:'8x8'};
 
-// dates: next bake Saturday, given Wed 8 PM cutoff
-function bakeInfo(){
-  const now = new Date();
-  const d = new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  let sat = new Date(d); sat.setDate(d.getDate()+((6-d.getDay()+7)%7));
-  let cut = new Date(sat); cut.setDate(sat.getDate()-3); cut.setHours(20,0,0,0);
-  if(now>cut){sat.setDate(sat.getDate()+7);cut.setDate(cut.getDate()+7)}
-  const thu = new Date(cut); thu.setDate(cut.getDate()+1);
-  const f = (x,o) => x.toLocaleDateString('en-CA',o);
-  return {sat:f(sat,{weekday:'long',month:'long',day:'numeric'}),satShort:f(sat,{weekday:'short',month:'short',day:'numeric'}),cut:f(cut,{weekday:'long',month:'long',day:'numeric'}),thu:f(thu,{weekday:'long',month:'long',day:'numeric'})};
+// ---- weekly drop schedule (Toronto time) ----
+const TZ='America/Toronto';
+function tzParts(d){const o={};new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=+p.value||p.value);return o}
+// a Toronto wall-clock time -> real Date
+function tzDate(y,m,d,h){const guess=Date.UTC(y,m-1,d,h);const p=tzParts(new Date(guess));const off=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-guess;return new Date(guess-off)}
+function addDays(ymd,n){const t=new Date(Date.UTC(ymd[0],ymd[1]-1,ymd[2]+n));return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]}
+const fmt=(d,o)=>d.toLocaleDateString('en-CA',Object.assign({timeZone:TZ},o));
+const LONG={weekday:'long',month:'long',day:'numeric'};
+let B={};
+function schedule(){
+  const now=new Date(), p=tzParts(now);
+  const today=[p.year,p.month,p.day], dow=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay();
+  let sat=addDays(today,(6-dow+7)%7);                 // this week's bake day
+  let open=tzDate(...addDays(sat,DROP.openDay-6),DROP.openHour);
+  let close=tzDate(...addDays(sat,DROP.closeDay-6),DROP.closeHour);
+  if(now>=close){sat=addDays(sat,7);open=tzDate(...addDays(sat,DROP.openDay-6),DROP.openHour);close=tzDate(...addDays(sat,DROP.closeDay-6),DROP.closeHour)}
+  const satD=tzDate(...sat,12), thu=tzDate(...addDays(sat,-2),12);
+  const key=sat.map((n,i)=>i?String(n).padStart(2,'0'):n).join('-');
+  B={key,now,open,close,sat:fmt(satD,LONG),thu:fmt(thu,LONG),cut:fmt(close,LONG),openTxt:fmt(open,LONG)+' at '+open.toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric'})};
+  const nx=tzDate(...addDays(sat,DROP.openDay+1),DROP.openHour); B.nextOpen=fmt(nx,{weekday:'long'})+' at '+nx.toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric'});
+  B.phase = PAUSED? 'paused' : now<open? 'soon' : 'open';
+  return B;
 }
-const B = bakeInfo();
-$('#cutoff').innerHTML = 'Next bake: <strong>'+B.sat+'</strong><br>Orders close '+B.cut+' at 8 PM';
-$('#menuSub').textContent = 'For '+B.sat+'. Limited spots, so order early. Flavour of the week: '+FLAVOUR+'.';
-$('#orderSub').textContent = 'For '+B.sat+'. Orders close '+B.cut+' at 8 PM.';
+schedule();
+
+// ---- stock ----
+let stock=null; // {id: left} from the Sheet, or null when not connected
+function leftOf(it){
+  if(SOLD_OUT.includes(it.id)) return 0;
+  return stock && it.id in stock ? stock[it.id] : it.limit;
+}
+function allGone(){return items.every(it=>leftOf(it)<=0)}
+async function loadStock(){
+  if(!ORDER_URL||!LIVE) return;
+  try{const r=await fetch(ORDER_URL+'?action=stock&bake='+B.key);const j=await r.json();if(j.ok){stock=j.left;trimCart();refresh();renderDrop()}}catch(_){}
+}
+function trimCart(){ // never keep more in the basket than is left
+  for(const it of items){let over=inCart(it.id)-Math.max(0,leftOf(it));
+    for(const k of Object.keys(cart).filter(k=>k.split('|')[0]===it.id)){while(over>0&&cart[k]){cart[k]--;over--}if(!cart[k])delete cart[k]}}
+}
+
+function pad(n){return String(n).padStart(2,'0')}
+function renderDrop(){
+  schedule();
+  const gone = B.phase==='open' && allGone();
+  let state, when, target=null, remind=false, ribbon;
+  if(B.phase==='paused'){state='Taking a week off';when='No bake this week. Get an email when orders open again.';remind=true;ribbon='No bake this week. Tap Remind me to hear when we\'re back.'}
+  else if(B.phase==='soon'){state='Orders open soon';when='For '+B.sat+'. Orders open '+B.openTxt+'.';target=B.open;remind=true;ribbon='Next drop: orders open '+B.openTxt+'. Limited spots.'}
+  else if(gone){state='Sold out this week';when='Thank you! Orders for the next bake open '+B.nextOpen+'.';remind=true;ribbon='Sold out for '+B.sat+'. Next drop opens '+B.nextOpen+'.'}
+  else{const n=items.reduce((a,it)=>a+Math.max(0,leftOf(it)),0);state='Orders are open';when='For '+B.sat+'. Orders close '+B.cut+' at 8 PM, or sooner if we sell out.';target=B.close;ribbon='Orders are open for '+B.sat+(stock?', '+n+' bakes left':'')+'. <a href="#menu">Order now</a>'}
+  $('#dropState').textContent=state; $('#dropWhen').textContent=when;
+  $('#remind').hidden=!remind; $('#ribbon').innerHTML=ribbon;
+  $('#clock').hidden=!target;
+  if(target){let s=Math.max(0,Math.floor((target-new Date())/1000));$('#cD').textContent=Math.floor(s/86400);$('#cH').textContent=pad(Math.floor(s%86400/3600));$('#cM').textContent=pad(Math.floor(s%3600/60));$('#cS').textContent=pad(s%60)}
+  $('#menuSub').textContent = 'For '+B.sat+'. Flavour of the week: '+FLAVOUR+'. '+(B.phase==='soon'?'Ordering opens '+B.openTxt+'.':B.phase==='paused'?'No bake this week.':'Limited each week, so order early.');
+  $('#orderSub').textContent = B.phase==='open'? 'For '+B.sat+'. Orders close '+B.cut+' at 8 PM.' : B.phase==='soon'? 'Ordering opens '+B.openTxt+'.' : 'Ordering is closed this week.';
+  return gone;
+}
+let lastPhase=B.phase;
+setInterval(()=>{renderDrop();if(B.phase!==lastPhase){lastPhase=B.phase;refresh();loadStock()}},1000);
+setInterval(()=>{if(B.phase==='open')loadStock()},60000);
 $('#pickTxt').textContent = 'Saturday 2 to 4 PM at our door in downtown Toronto. We text you the address after you order.';
 
 const bunSvg = '<svg viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="40" rx="52" ry="26" fill="#d9a066"/><ellipse cx="60" cy="34" rx="44" ry="20" fill="#e8b67c"/><g fill="#fff8e8"><ellipse cx="45" cy="28" rx="2.5" ry="1.3"/><ellipse cx="62" cy="24" rx="2.5" ry="1.3"/><ellipse cx="76" cy="31" rx="2.5" ry="1.3"/><ellipse cx="55" cy="36" rx="2.5" ry="1.3"/></g></svg>';
@@ -342,16 +420,19 @@ function inCart(id){return Object.entries(cart).filter(([k])=>k.split('|')[0]===
 function renderMenu(){
   $('#grid').innerHTML = items.map(it=>{
     const pr = it.sizes? money(it.sizes[0].price)+' to '+money(it.sizes[1].price) : money(it.price);
-    const left = it.left - inCart(it.id);
-    return `<article class="item">
-      ${it.img?`<img src="${it.img}" alt="${it.alt}" loading="lazy">`:`<div class="ph">${bunSvg}<span>Photo coming soon</span></div>`}
+    const left = leftOf(it) - inCart(it.id), out = leftOf(it)<=0, open = B.phase==='open';
+    const can = open && left>0 && inCart(it.id)<MAX_EACH;
+    const label = !open? (B.phase==='paused'?'Back next week':'Opens '+fmt(B.open,{weekday:'short'})+' '+B.open.toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric'})) : out? 'Sold out' : inCart(it.id)>=MAX_EACH? 'Max '+MAX_EACH+' per order' : left<=0? 'All in your basket' : 'Add to basket';
+    const stockTxt = out? 'Sold out this week' : stock? (leftOf(it)<=3? 'Only '+leftOf(it)+' left' : leftOf(it)+' left this week') : 'Only '+it.limit+' baked each week';
+    return `<article class="item${out?' sold':''}">
+      <div style="position:relative">${it.img?`<img src="${it.img}" alt="${it.alt}" loading="lazy">`:`<div class="ph">${bunSvg}<span>Photo coming soon</span></div>`}${out?'<span class="badge">Sold out</span>':''}</div>
       <div class="body">
         <div class="row"><h3>${it.name}</h3><span class="price">${pr}</span></div>
         <p>${it.desc}</p>
         <div class="tags">${it.al.map(a=>`<span class="tag al">Contains ${a.toLowerCase()}</span>`).join('')}${it.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
         ${it.sizes?`<div class="size">${it.sizes.map(z=>`<label><input type="radio" name="sz-${it.id}" value="${z.k}" ${sel[it.id]===z.k?'checked':''} data-size="${it.id}">${z.label}, ${money(z.price)}</label>`).join('')}</div>`:''}
-        <div class="left">${left>0? left+' left this week' : 'Sold out this week'}</div>
-        <div class="qty"><button type="button" data-dec="${it.id}" aria-label="Remove one ${it.name}">&minus;</button><output>${inCart(it.id)}</output><button type="button" class="add" data-add="${it.id}" ${left>0?'':'disabled'}>Add to basket</button></div>
+        <div class="left${!out&&stock&&leftOf(it)<=3?' low':''}">${stockTxt}</div>
+        <div class="qty"><button type="button" data-dec="${it.id}" aria-label="Remove one ${it.name}">&minus;</button><output>${inCart(it.id)}</output><button type="button" class="add" data-add="${it.id}" ${can?'':'disabled'}>${label}</button></div>
       </div></article>`;
   }).join('');
 }
@@ -375,7 +456,8 @@ function renderCart(){
   $('#cartCount').textContent = t.count;
   $('#barTxt').textContent = t.count+' item'+(t.count===1?'':'s')+' · '+money(t.total);
   $('#bar').classList.toggle('on', t.count>0 && !nearOrder);
-  $('#place').textContent = t.count? 'Place pre-order · '+money(t.total) : 'Place pre-order';
+  $('#place').textContent = B.phase!=='open'? 'Ordering is closed right now' : t.count? 'Place pre-order · '+money(t.total) : 'Place pre-order';
+  $('#place').disabled = B.phase!=='open';
 }
 function refresh(){renderMenu();renderCart()}
 
@@ -383,7 +465,7 @@ function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('on
 
 function add(id){
   const it = items.find(i=>i.id===id);
-  if(it.left-inCart(id)<=0) return;
+  if(B.phase!=='open'||leftOf(it)-inCart(id)<=0||inCart(id)>=MAX_EACH) return;
   const k = keyOf(it); cart[k]=(cart[k]||0)+1; $('#eCart').textContent='';
   refresh(); toast('Added '+nameOf(k));
 }
@@ -393,7 +475,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('[data-add]'); if(a) return add(a.dataset.add);
   const d=e.target.closest('[data-dec]'); if(d){const id=d.dataset.dec;const ks=Object.keys(cart).filter(k=>k.split('|')[0]===id);if(ks.length) dec(ks[ks.length-1]);return}
   const m=e.target.closest('[data-m]'); if(m) return dec(m.dataset.m);
-  const p=e.target.closest('[data-p]'); if(p){const id=p.dataset.p.split('|')[0];const it=items.find(i=>i.id===id);if(it.left-inCart(id)>0){cart[p.dataset.p]++;refresh()}return}
+  const p=e.target.closest('[data-p]'); if(p){const id=p.dataset.p.split('|')[0];const it=items.find(i=>i.id===id);if(B.phase==='open'&&leftOf(it)-inCart(id)>0&&inCart(id)<MAX_EACH){cart[p.dataset.p]++;refresh()}return}
 });
 document.addEventListener('change',e=>{
   if(e.target.dataset.size){sel[e.target.dataset.size]=e.target.value}
@@ -434,22 +516,32 @@ $('#form').addEventListener('submit',e=>{
 
 async function sendOrder(o){
   o.no = 'SR-'+Date.now().toString(36).slice(-5).toUpperCase();
+  if(B.phase!=='open') return setErr('eCart','Ordering is closed right now.');
   if(!LIVE) return confirmOrder(o,false);
   const t = totals(), btn = $('#place');
   btn.disabled = true; btn.textContent = 'Sending your order…';
-  const payload = {orderNo:o.no,bakeDay:B.sat,name:o.name,phone:o.phone,email:o.email,delivery:o.del,address:o.addr,postalCode:o.pc,notes:o.notes,pay:o.pay,
-    items:Object.keys(cart).map(k=>({name:nameOf(k),qty:cart[k]})),subtotal:t.sub,deliveryFee:t.del,total:t.total,etransferTo:ETRANSFER,payBy:B.thu};
+  const payload = {action:'order',bakeKey:B.key,orderNo:o.no,bakeDay:B.sat,name:o.name,phone:o.phone,email:o.email,delivery:o.del,address:o.addr,postalCode:o.pc,notes:o.notes,pay:o.pay,
+    items:Object.keys(cart).map(k=>({id:k.split('|')[0],name:nameOf(k),qty:cart[k]})),subtotal:t.sub,deliveryFee:t.del,total:t.total,etransferTo:ETRANSFER,payBy:B.thu};
   const itemsTxt = payload.items.map(i=>i.qty+' x '+i.name).join(', ');
   const hand = o.del? 'Delivery to '+o.addr+', '+o.pc+' ('+money(t.del)+'), '+B.sat+' 12 to 6 PM' : 'Pickup '+B.sat+' 2 to 4 PM';
   const payTxt = o.pay==='cash'? 'Cash at handover' : 'e-Transfer to '+ETRANSFER+' by '+B.thu+' 8 PM, message: '+o.no;
   try{
+    if(ORDER_URL){
+      const r = await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      const j = await r.json();
+      if(j.left){stock=j.left}
+      if(!j.ok){
+        if(j.soldOut){trimCart();refresh();renderDrop();setErr('eCart','Sorry, someone just got the last '+j.soldOut.join(', ')+'. We updated your basket with what\'s left.');return}
+        throw new Error(j.error||'failed');
+      }
+      confirmOrder(o,true); return;
+    }
     const r = await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({_subject:'New order '+o.no+' from '+o.name+' ('+money(t.total)+')',_template:'table',_captcha:'false',
         _autoresponse:'Thanks for your pre-order '+o.no+' from Slow Rise Bakehouse! '+itemsTxt+'. Total '+money(t.total)+'. '+hand+'. Payment: '+payTxt+'. Reply to this email to change anything before orders close.',
         'Order no.':o.no,'Bake day':B.sat,Name:o.name,Phone:o.phone,email:o.email,Items:itemsTxt,'Pickup or delivery':hand,Total:money(t.total),Payment:payTxt,'Allergies or notes':o.notes||'none'})});
     const j = await r.json();
     if(String(j.success)!=='true') throw new Error(j.message||'failed');
-    if(ORDER_URL) fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(()=>{});
     confirmOrder(o,true);
   }catch(err){
     setErr('eCart','Sorry, your order didn\'t go through. Please try again, or text us at '+PHONE+'.');
@@ -476,9 +568,26 @@ function confirmOrder(o,sent){
   window.scrollTo(0,0);
   const c=$('#copyEt'); if(c) c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ETRANSFER);c.textContent='Copied'}catch(_){c.textContent=ETRANSFER}});
 }
-$('#again').addEventListener('click',()=>{cart={};$('#form').reset();$('#addrBox').hidden=true;document.body.classList.remove('done');refresh();$('#menu').scrollIntoView()});
+$('#again').addEventListener('click',()=>{loadStock();cart={};$('#form').reset();$('#addrBox').hidden=true;document.body.classList.remove('done');refresh();$('#menu').scrollIntoView()});
 
+$('#remind').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const em=$('#rEm').value.trim(), msg=$('#rMsg');
+  if(!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='Please enter a valid email.';return}
+  if(!LIVE){msg.textContent='Preview only: reminders are saved on the live site.';return}
+  msg.textContent='Saving…';
+  try{
+    let ok;
+    if(ORDER_URL){const r=await fetch(ORDER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'remind',email:em})});ok=(await r.json()).ok}
+    else{const r=await fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Reminder signup: '+em,_captcha:'false',email:em,'Wants a reminder before':B.openTxt})});ok=String((await r.json()).success)==='true'}
+    msg.textContent= ok? 'You\'re on the list. We\'ll email you before orders open.' : 'That didn\'t save. Please try again.';
+    if(ok) $('#rEm').value='';
+  }catch(_){msg.textContent='That didn\'t save. Please try again.'}
+});
+
+renderDrop();
 refresh();
+loadStock();
 }
 </script>
 </body>
